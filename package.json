@@ -1,0 +1,30 @@
+{
+  "name": "dsh-literary-theme",
+  "description": "Literary writing theme for the DeepSeek Harness Web GUI: injects the editorial theme CSS through the official webServer.tapIndex seam and serves the stylesheet from its own route (no dist edits, survives upgrades).",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./theme.css": "./theme.css",
+    "./pet.css": "./pet.css",
+    "./pet.js": "./pet.js",
+    "./pet.png": "./pet.png",
+    "./notify.js": "./notify.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "theme.css",
+    "pet.css",
+    "pet.js",
+    "pet.png",
+    "pet.jpg",
+    "pet.jpeg",
+    "pet.webp",
+    "pet.gif",
+    "notify.js"
+  ],
+  "license": "MIT"
+}

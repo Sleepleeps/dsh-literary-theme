@@ -1,0 +1,473 @@
+/* ============================================================================
+ * 「编辑台」— Final Literary Writing Theme for DeepSeek Harness Web GUI
+ * ============================================================================
+ * 定稿配色（用户逐轮确认）：
+ *   浅色：背景 #F2F2F0（中性灰白，彻底去黄）· 文字 #3F3B24 · 用户框绿 #D6DD63 · 工作区浅纸 #F5F5F2
+ *         文件夹(未选中)柠檬黄 #D4DC60 · 主按钮深橄榄 #3F3B24 · 强调鼠尾草绿 #6C7D3A
+ *   深色：画布 #241E17 · 文字 #F0E6D2 · 用户框 rgba(104,66,86,.55)
+ *         文件夹柠檬黄 #D3C653 · 回车/主按钮粉红 #E5A3C0 · 主色鼠尾草绿 #A3B86E
+ * 字体：衬线栈；正文 500。
+ *
+ * 加固说明：所有令牌声明带 !important，并同时覆盖 html/body 与
+ * body[data-ds-dark-theme]/html[data-ds-dark-theme]，以对抗任何
+ * 运行时注入、级联顺序或选择器差异——保证本主题必定获胜。
+ * ========================================================================== */
+
+/* ---------------------------------------------------------------------------
+ * 1. 字体 —— 衬线正文栈；权重子令牌直接覆盖（解决粗细不生效）
+ * ------------------------------------------------------------------------- */
+:root,
+body {
+  --dsw-font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua",
+    Georgia, "Times New Roman", "Noto Serif SC", "Source Han Serif SC",
+    "Source Han Serif CN", "Songti SC", "STSong", "SimSun", serif !important;
+  --ds-font-family-code: "SF Mono", "JetBrains Mono", "Fira Code",
+    "Cascadia Code", Consolas, "Liberation Mono", Menlo, Courier,
+    "Noto Sans Mono CJK SC", "Microsoft YaHei", monospace !important;
+
+  /* 复合令牌（font 简写）*/
+  --dsw-font-base-16: 500 16px/26px var(--dsw-font-family) !important;
+  --dsw-font-s-14: 500 14px/22px var(--dsw-font-family) !important;
+  --dsw-font-xs-13: 500 13px/20px var(--dsw-font-family) !important;
+  --dsw-font-xxs-12: 500 12px/18px var(--dsw-font-family) !important;
+  --dsw-font-xxxs-11: 500 11px/16px var(--dsw-font-family) !important;
+  --dsw-font-m-18: 600 18px/26px var(--dsw-font-family) !important;
+  --dsw-font-l-20: 600 20px/28px var(--dsw-font-family) !important;
+  --dsw-font-xl-24: 600 24px/32px var(--dsw-font-family) !important;
+  --dsw-font-markdown-base: 600 16px/30px var(--dsw-font-family) !important;
+  --dsw-font-markdown-small: 600 14px/26px var(--dsw-font-family) !important;
+
+  /* 权重子令牌（组件若按子令牌取字体则走这里）*/
+  --dsw-font-base-16-font-weight: 500 !important;
+  --dsw-font-s-14-font-weight: 500 !important;
+  --dsw-font-xs-13-font-weight: 500 !important;
+  --dsw-font-xxs-12-font-weight: 500 !important;
+  --dsw-font-xxxs-11-font-weight: 500 !important;
+  --dsw-font-m-18-font-weight: 600 !important;
+  --dsw-font-l-20-font-weight: 600 !important;
+  --dsw-font-xl-24-font-weight: 600 !important;
+  --dsw-font-markdown-base-font-weight: 600 !important;
+  --dsw-font-markdown-small-font-weight: 600 !important;
+  --dsw-font-markdown-table-font-weight: 500 !important;
+  --dsw-font-markdown-table-head-font-weight: 600 !important;
+
+  /* shiki 代码高亮：深色代码块用亮 token 色（覆盖 shell 浅色主题的暗色 token，
+     否则中文/普通文字 = 深橄榄 label-primary，在深墨底上几乎不可见） */
+  --shiki-foreground: #ffffff !important;
+  --shiki-token-constant: #8ab4f8 !important;
+  --shiki-token-string: #a5d6a7 !important;
+  --shiki-token-comment: #9fb0bf !important;
+  --shiki-token-keyword: #f2a7c0 !important;
+  --shiki-token-parameter: #ffb37e !important;
+  --shiki-token-function: #b9a8f0 !important;
+  --shiki-token-string-expression: #a5d6a7 !important;
+  --shiki-token-punctuation: #c6ced6 !important;
+  --shiki-token-link: #8ab4f8 !important;
+}
+
+/* ---------------------------------------------------------------------------
+ * 2. 浅色 · 编辑台（!important 加固）
+ * ------------------------------------------------------------------------- */
+body,
+html,
+#root {
+  /* 背景：冷青灰白（不黄、不死灰） */
+  --dsw-alias-bg-base: #f2f4f1 !important;
+  --dsw-alias-bg-layer-1: #f7f9f7 !important;
+  --dsw-alias-bg-layer-2: #ecefed !important;
+  --dsw-alias-bg-layer-3: #e5e9e7 !important;
+  --dsw-alias-bg-overlay: #ecefed !important;
+  --dsw-alias-bg-module-platform: #f2f4f1 !important;
+  --dsw-alias-bg-multi-select: #ecefed !important;
+  --dsw-alias-bg-skeleton: rgba(60, 70, 80, 0.08) !important;
+
+  /* 边框：冷灰（去暖褐） */
+  --dsw-alias-border-l1: rgba(70, 82, 90, 0.14) !important;
+  --dsw-alias-border-l2: rgba(70, 82, 90, 0.20) !important;
+  --dsw-alias-border-l2-darkmode-thin: rgba(70, 82, 90, 0.12) !important;
+  --dsw-alias-border-l3: rgba(70, 82, 90, 0.24) !important;
+  --dsw-alias-border-l4: rgba(70, 82, 90, 0.30) !important;
+
+  /* 品牌 / 按钮 */
+  --dsw-alias-brand-primary: #3f3b24 !important;
+  --dsw-alias-brand-text: #3f3b24 !important;
+  --dsw-alias-brand-primary-invert: #f7f9f7 !important;
+  --dsw-alias-brand-primary-new-colorprimary-new-color: #6c7d3a !important;
+  --dsw-alias-button-primary-fill: #3f3b24 !important;
+  --dsw-alias-button-primary-hover: #57513a !important;
+  --dsw-alias-button-primary-dimmed: #ecefed !important;
+  --dsw-alias-button-info-fill: #d6dd63 !important;
+  --dsw-alias-button-info-hover: #c9d155 !important;
+  --dsw-alias-button-contrast-fill: #3f3b24 !important;
+  --dsw-alias-button-elevated-fill: #f7f9f7 !important;
+  --dsw-alias-button-floating-fill: #f7f9f7 !important;
+  --dsw-alias-button-floating-hover: #ecefed !important;
+  --dsw-alias-button-ghost-active-border: #918a6c !important;
+  --dsw-alias-button-ghost-active-fill: #ecefed !important;
+  --dsw-alias-button-ghost-active-hover: #e5e9e7 !important;
+
+  /* 交互态 */
+  --dsw-alias-interactive-bg-active: rgba(90, 100, 110, 0.12) !important;
+  --dsw-alias-interactive-bg-hover: rgba(90, 100, 110, 0.08) !important;
+  --dsw-alias-interactive-bg-hover-accent: rgba(90, 100, 110, 0.14) !important;
+  --dsw-alias-interactive-bg-hover-danger: rgba(166, 58, 69, 0.06) !important;
+  --dsw-alias-interactive-bg-hover-solid: #ecefed !important;
+
+  /* 文字 */
+  --dsw-alias-label-primary: #3f3b24 !important;
+  --dsw-alias-label-primary-bluish: #3f3b24 !important;
+  --dsw-alias-label-primary-dimmed: #918a6c !important;
+  --dsw-alias-label-primary-foreground: #f7f9f7 !important;
+  --dsw-alias-label-primary-inverted: #f7f9f7 !important;
+  --dsw-alias-label-secondary: #6b654c !important;
+  --dsw-alias-label-tertiary: #918a6c !important;
+  --dsw-alias-label-caption: #a39b7d !important;
+  --dsw-alias-label-dimmed: #c2ba9c !important;
+
+  /* Markdown / 代码（行内代码亮蓝；代码块深墨底 + 羊皮纸字） */
+  --dsw-alias-markdown-citation: #eef1ef !important;
+  --dsw-alias-markdown-code-block: #241e17 !important;
+  --dsw-alias-markdown-code-block-banner: #241e17 !important;
+  --dsw-alias-markdown-code-segment-selected: #332c22 !important;
+  --dsw-alias-markdown-code-segment-unselected: #241e17 !important;
+  --dsw-alias-markdown-inline-code: #7bc8da !important;
+  --dsw-alias-markdown-placeholder: #ecefed !important;
+  --dsw-alias-markdown-tag: #ecefed !important;
+
+  /* 状态色 */
+  --dsw-alias-state-business-primary: #6c7d3a !important;
+  --dsw-alias-state-business-tertiary: #e4eac8 !important;
+  --dsw-alias-state-error-primary: #a63a45 !important;
+  --dsw-alias-state-error-secondary: #c4554a !important;
+  --dsw-alias-state-success-primary: #6c7d3a !important;
+  --dsw-alias-state-success-secondary: #8ba065 !important;
+  --dsw-alias-state-success-tertiary: #e4eac8 !important;
+  --dsw-alias-state-warn-label: #a8792a !important;
+  --dsw-alias-state-warn-primary: #b8872c !important;
+  --dsw-alias-state-warn-secondary: #c99b45 !important;
+  --dsw-alias-state-warn-tertiary: #f5ead0 !important;
+
+  /* 浮层 / 提示 */
+  --dsw-alias-toast-bg: #3f3b24 !important;
+  --dsw-alias-tooltip-bg: #57513a !important;
+
+  /* 组件专用 */
+  --dsw-specific-bubble: #d6dd63 !important;
+  --dsw-specific-bubble-highlight: #c9d155 !important;
+  --dsw-specific-input-major: #fbfcfb !important;   /* 输入区：冷白 */
+  --dsw-specific-login-input: #ecefed !important;
+  --dsw-specific-menu: #f7f9f7 !important;
+  --dsw-specific-selector: #ecefed !important;
+  --dsw-specific-sidebar-fill: #bbdae1 !important;  /* 工作区：淡青蓝 */
+  --dsw-specific-sidebar-nav-item-active-accent: #aebd84 !important;
+  --dsw-specific-sidebar-nav-item-active: #e4ead0 !important;  /* 新会话/选中项：柔和鼠尾草绿底 */
+  --dsw-specific-sidebar-nav-item-hover: #ecefed !important;
+  --dsw-specific-tip: #ecefed !important;
+
+  /* 滚动条（冷灰） */
+  --dsw-alias-scrollbar-bg-l1: #c8ced2 !important;
+  --dsw-alias-scrollbar-bg-l2: #bcc3c8 !important;
+  --dsw-alias-scrollbar-hover-l1: #b2babe !important;
+  --dsw-alias-scrollbar-hover-l2: #a6afb4 !important;
+
+  /* 阴影（冷灰） */
+  --dsw-shadow-lv2: 0 2px 10px 0 rgba(40, 50, 60, 0.10), 0 1px 4px 0 rgba(40, 50, 60, 0.07) !important;
+  --dsw-shadow-lv3: 0 0 1px 0 rgba(40, 50, 60, 0.18), 0 12px 32px 0 rgba(40, 50, 60, 0.12) !important;
+}
+
+/* 兜底：页面整体底色与文字色直接强制 */
+html,
+body {
+  background-color: #f2f4f1 !important;
+  color: #3f3b24 !important;
+}
+
+/* ---------------------------------------------------------------------------
+ * 3. 深色 · 墨夜（!important 加固，html/body 双选择器）
+ * ------------------------------------------------------------------------- */
+html[data-ds-dark-theme],
+body[data-ds-dark-theme] {
+  /* 背景（提亮） */
+  --dsw-alias-bg-base: #241e17 !important;
+  --dsw-alias-bg-layer-1: #2b251d !important;
+  --dsw-alias-bg-layer-2: #332c22 !important;
+  --dsw-alias-bg-layer-3: #3b3328 !important;
+  --dsw-alias-bg-overlay: #443b2d !important;
+  --dsw-alias-bg-module-platform: #2b251d !important;
+  --dsw-alias-bg-multi-select: #2b251d !important;
+  --dsw-alias-bg-skeleton: rgba(240, 222, 180, 0.06) !important;
+
+  /* 边框 */
+  --dsw-alias-border-l1: rgba(240, 222, 180, 0.10) !important;
+  --dsw-alias-border-l2: rgba(240, 222, 180, 0.14) !important;
+  --dsw-alias-border-l2-darkmode-thin: rgba(240, 222, 180, 0.08) !important;
+  --dsw-alias-border-l3: rgba(240, 222, 180, 0.20) !important;
+  --dsw-alias-border-l4: rgba(240, 222, 180, 0.26) !important;
+
+  /* 品牌 / 按钮 */
+  --dsw-alias-brand-primary: #a3b86e !important;
+  --dsw-alias-brand-text: #a3b86e !important;
+  --dsw-alias-brand-primary-invert: #241e17 !important;
+  --dsw-alias-brand-primary-new-colorprimary-new-color: #a3b86e !important;
+  --dsw-alias-button-primary-fill: #e5a3c0 !important;  /* 回车/主按钮：粉红 */
+  --dsw-alias-button-primary-hover: #f0b8d0 !important;
+  --dsw-alias-button-primary-dimmed: #3b3328 !important;
+  --dsw-alias-button-info-fill: #e5a3c0 !important;
+  --dsw-alias-button-info-hover: #f0b8d0 !important;
+  --dsw-alias-button-contrast-fill: #f0e6d2 !important;
+  --dsw-alias-button-elevated-fill: #332c22 !important;
+  --dsw-alias-button-floating-fill: #2b251d !important;
+  --dsw-alias-button-floating-hover: #332c22 !important;
+  --dsw-alias-button-ghost-active-border: #b0a383 !important;
+  --dsw-alias-button-ghost-active-fill: #3b3328 !important;
+  --dsw-alias-button-ghost-active-hover: #443b2d !important;
+
+  /* 交互态 */
+  --dsw-alias-interactive-bg-active: rgba(240, 222, 180, 0.16) !important;
+  --dsw-alias-interactive-bg-hover: rgba(240, 222, 180, 0.08) !important;
+  --dsw-alias-interactive-bg-hover-accent: rgba(240, 222, 180, 0.14) !important;
+  --dsw-alias-interactive-bg-hover-danger: rgba(224, 122, 133, 0.14) !important;
+  --dsw-alias-interactive-bg-hover-solid: #332c22 !important;
+
+  /* 文字 */
+  --dsw-alias-label-primary: #f0e6d2 !important;
+  --dsw-alias-label-primary-bluish: #f0e6d2 !important;
+  --dsw-alias-label-primary-dimmed: #b0a383 !important;
+  --dsw-alias-label-primary-foreground: #241e17 !important;
+  --dsw-alias-label-primary-inverted: #f0e6d2 !important;
+  --dsw-alias-label-secondary: #d2c6a8 !important;
+  --dsw-alias-label-tertiary: #b0a383 !important;
+  --dsw-alias-label-caption: #8f8368 !important;
+  --dsw-alias-label-dimmed: #6e6350 !important;
+
+  /* Markdown / 代码 */
+  --dsw-alias-markdown-citation: #241e17 !important;
+  --dsw-alias-markdown-code-block: #241e17 !important;
+  --dsw-alias-markdown-code-block-banner: #241e17 !important;
+  --dsw-alias-markdown-code-segment-selected: #332c22 !important;
+  --dsw-alias-markdown-code-segment-unselected: #241e17 !important;
+  --dsw-alias-markdown-inline-code: #322a20 !important;
+  --dsw-alias-markdown-placeholder: #241e17 !important;
+  --dsw-alias-markdown-tag: #332c22 !important;
+
+  /* 状态色 */
+  --dsw-alias-state-business-primary: #a3b86e !important;
+  --dsw-alias-state-business-tertiary: #2c3220 !important;
+  --dsw-alias-state-error-primary: #e07a85 !important;
+  --dsw-alias-state-error-secondary: #e07a85 !important;
+  --dsw-alias-state-success-primary: #8fa863 !important;
+  --dsw-alias-state-success-secondary: #a5bd7e !important;
+  --dsw-alias-state-success-tertiary: #243026 !important;
+  --dsw-alias-state-warn-label: #d1a34e !important;
+  --dsw-alias-state-warn-primary: #d1a34e !important;
+  --dsw-alias-state-warn-secondary: #dcb45f !important;
+  --dsw-alias-state-warn-tertiary: #332a18 !important;
+
+  /* 浮层 / 提示 */
+  --dsw-alias-toast-bg: #3b3328 !important;
+  --dsw-alias-tooltip-bg: #443b2d !important;
+
+  /* 组件专用 */
+  --dsw-specific-bubble: rgba(104, 66, 86, 0.55) !important;
+  --dsw-specific-bubble-highlight: #7a5264 !important;
+  --dsw-specific-input-major: rgba(43, 37, 29, 0.55) !important;  /* 预览 --composer 半透明 */
+  --dsw-specific-login-input: #241e17 !important;
+  --dsw-specific-menu: #332c22 !important;
+  --dsw-specific-selector: #2b251d !important;
+  --dsw-specific-sidebar-fill: #241e17 !important;
+  --dsw-specific-sidebar-nav-item-active-accent: #a3b86e !important;
+  --dsw-specific-sidebar-nav-item-active: #332c22 !important;
+  --dsw-specific-sidebar-nav-item-hover: #2f291f !important;
+  --dsw-specific-tip: #2b251d !important;
+
+  /* 滚动条 */
+  --dsw-alias-scrollbar-bg-l1: #4a4134 !important;
+  --dsw-alias-scrollbar-bg-l2: #554c3c !important;
+  --dsw-alias-scrollbar-hover-l1: #5a5040 !important;
+  --dsw-alias-scrollbar-hover-l2: #6a5f4c !important;
+}
+
+/* 深色兜底：页面整体底色与文字色 */
+html[data-ds-dark-theme],
+body[data-ds-dark-theme] {
+  background-color: #241e17 !important;
+  color: #f0e6d2 !important;
+}
+
+/* ---------------------------------------------------------------------------
+ * 4. 全局细节：选中、焦点、文字渲染
+ * ------------------------------------------------------------------------- */
+::selection {
+  background: rgba(214, 221, 99, 0.45) !important;
+  color: #3f3b24 !important;
+}
+
+html[data-ds-dark-theme] ::selection,
+body[data-ds-dark-theme] ::selection {
+  background: rgba(163, 184, 110, 0.4) !important;
+  color: #241e17 !important;
+}
+
+:focus-visible {
+  outline-color: var(--dsw-alias-brand-primary, #6c7d3a) !important;
+  outline-offset: 1px;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------------------------------------------------------------------------
+ * 5. 组件级覆盖（真实 GUI hash 类名，依据 literary-theme-preview.html 定稿）
+ *    注意：类名随前端构建变化，升级后若失效需重新对照
+ *    client bundle（node_modules/@deepseek-ai/dsh-client-ui-*/lib/client.js）
+ * ------------------------------------------------------------------------- */
+
+/* 发送键（composer 主按钮）：浅色=用户框同绿 #d6dd63，深色=粉红 #e5a3c0；深字保证对比 */
+.uV2eYG_primary {
+  background-color: #d6dd63 !important;
+  color: #3f3b24 !important;
+}
+.uV2eYG_primary:hover:not(:disabled) {
+  background-color: #c9d155 !important;
+}
+html[data-ds-dark-theme] .uV2eYG_primary,
+body[data-ds-dark-theme] .uV2eYG_primary {
+  background-color: #e5a3c0 !important;
+  color: #241e17 !important;
+}
+html[data-ds-dark-theme] .uV2eYG_primary:hover:not(:disabled),
+body[data-ds-dark-theme] .uV2eYG_primary:hover:not(:disabled) {
+  background-color: #f0b8d0 !important;
+}
+
+/* 用户消息气泡：文字加粗 600（预览 msg-user 600） */
+.gdEzaW_bubble {
+  font-weight: 600 !important;
+}
+
+/* 左侧文件夹图标：柠檬黄（浅 #d4dc60 / 深 #d3c653） */
+.YDXeBa_folderActive,
+.YDXeBa_slot {
+  color: #d4dc60 !important;
+}
+html[data-ds-dark-theme] .YDXeBa_folderActive,
+body[data-ds-dark-theme] .YDXeBa_folderActive,
+html[data-ds-dark-theme] .YDXeBa_slot,
+body[data-ds-dark-theme] .YDXeBa_slot {
+  color: #d3c653 !important;
+}
+
+/* 侧栏会话行 hover / 选中：明显青蓝系（浅色；深色低透明度） */
+.YDXeBa_sessionRow:hover {
+  background-color: #c9e4ea !important;
+}
+.YDXeBa_selected {
+  background-color: #9acbd6 !important;
+}
+html[data-ds-dark-theme] .YDXeBa_sessionRow:hover,
+body[data-ds-dark-theme] .YDXeBa_sessionRow:hover {
+  background-color: rgba(163, 184, 110, 0.14) !important;
+}
+html[data-ds-dark-theme] .YDXeBa_selected,
+body[data-ds-dark-theme] .YDXeBa_selected {
+  background-color: #3a3328 !important;
+}
+
+/* AI 正文：链接与斜体强调 = 玫瑰红（浅 #c6537f 更突出 / 深 #e5a3c0，预览灵魂配色） */
+._markdown_1nba0_5 a,
+._markdown_1nba0_5 em {
+  color: #c6537f !important;
+}
+html[data-ds-dark-theme] ._markdown_1nba0_5 a,
+body[data-ds-dark-theme] ._markdown_1nba0_5 a,
+html[data-ds-dark-theme] ._markdown_1nba0_5 em,
+body[data-ds-dark-theme] ._markdown_1nba0_5 em {
+  color: #e5a3c0 !important;
+}
+
+/* ---------------------------------------------------------------------------
+ * 6. UI 功能字体统一衬线（预览页 body{font-family:var(--serif)} 的对应）
+ *    兜底一切硬编码/继承漏洞：功能 UI（按钮/输入/侧栏/标签等）全部走衬线栈，
+ *    仅代码（code/pre/kbd/samp）保留等宽栈。
+ * ------------------------------------------------------------------------- */
+html,
+body {
+  font-family: var(--dsw-font-family) !important;
+}
+body :not(code):not(pre):not(kbd):not(samp) {
+  font-family: var(--dsw-font-family) !important;
+}
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--ds-font-family-code) !important;
+}
+
+/* ---------------------------------------------------------------------------
+ * 7. 代码块：深墨底 #241e17 + 羊皮纸字 #f0e6d2（浅/深模式统一，突出）
+ * ------------------------------------------------------------------------- */
+/* 代码内容文字：纯白（最清晰） */
+._block_10eou_7,
+._block_biesw_7,
+._block_srovd_7,
+._block_s66q0_7,
+._block_178r4_4,
+._block_d4nqi_7,
+._footer_srovd_103,
+._copyButton_10eou_142,
+._empty_s66q0_116 {
+  color: #ffffff !important;
+}
+/* 代码块 banner / 语言标签：次要灰，与代码文字区分 */
+._banner_biesw_21,
+._header_s66q0_20,
+._banner_178r4_21,
+._bannerWrap_178r4_21 {
+  color: #9fb0bf !important;
+}
+
+/* shiki 语法高亮：深底用亮 token 色 */
+._block_178r4_4 {
+  --shiki-foreground: #ffffff;
+  --shiki-token-constant: #8ab4f8;
+  --shiki-token-string: #a5d6a7;
+  --shiki-token-comment: #9fb0bf;
+  --shiki-token-keyword: #f2a7c0;
+  --shiki-token-parameter: #ffb37e;
+  --shiki-token-function: #b9a8f0;
+  --shiki-token-string-expression: #a5d6a7;
+  --shiki-token-punctuation: #c6ced6;
+  --shiki-token-link: #8ab4f8;
+}
+
+/* ---------------------------------------------------------------------------
+ * 8. 聊天区顶部 header：与左侧工作区同色衔接（消除割裂），收窄并省略标题/模式
+ * ------------------------------------------------------------------------- */
+.wSkVaW_header {
+  background-color: #bbdae1 !important;
+  padding: 6px 14px 6px 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 16px !important;
+}
+.wSkVaW_titleCluster {
+  display: none !important;
+}
+.wSkVaW_titleRow {
+  min-height: auto !important;
+  order: 2 !important;
+}
+.wSkVaW_tabs {
+  margin-top: 0 !important;
+  padding-left: 0 !important;
+  order: 1 !important;
+  flex: 1 !important;
+}
+
+/* 取消左侧工作区与聊天区的分隔竖线，让两者交融 */
+.pI_x6G_sidebarCol {
+  border-right: none !important;
+}

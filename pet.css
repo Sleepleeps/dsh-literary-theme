@@ -1,0 +1,244 @@
+/* ============================================================================
+ * 「陪伴宠物」— 墨色小猫（pet.css）
+ * ============================================================================
+ * 挂载点：<div id="dsh-companion-pet" class="dsh-pet">（由 pet.js 注入）
+ * 形态：优先 <img class="pet-img pet-figure">（用户 PNG），缺失时回退内联 SVG。
+ * 行为：空闲呼吸/摇曳；点击(摸摸)弹一下 + 爱心 + 气泡；不挡写作。
+ * 配色：随浅/深色模式翻转，色值与 theme.css 对齐。
+ * ========================================================================== */
+
+:root {
+  /* 浅色 · 墨猫 */
+  --pet-fur: #3f3b24;
+  --pet-eye: #f2f4f1;
+  --pet-blush: #c56e8e;
+  --pet-glow: rgba(63, 59, 36, 0.18);
+}
+
+/* 深色 · 纸猫（变量提升到 :root，图标也能用） */
+html[data-ds-dark-theme],
+body[data-ds-dark-theme] {
+  --pet-fur: #f0e6d2;
+  --pet-eye: #241e17;
+  --pet-blush: #e5a3c0;
+  --pet-glow: rgba(0, 0, 0, 0.4);
+}
+
+.dsh-pet {
+  position: fixed;
+  right: 18px;
+  bottom: 60px; /* 给右下角的召唤图标让位 */
+  width: 96px;
+  height: 96px;
+  z-index: 1000;
+  pointer-events: none;
+  user-select: none;
+  line-height: 0;
+  -webkit-tap-highlight-color: transparent;
+  transform-origin: 100% 100%; /* 收起时向右下角图标方向收缩 */
+  transition: opacity 0.3s ease, transform 0.35s ease, visibility 0s;
+  animation: pet-fade 0.9s ease backwards;
+}
+
+/* 收起：淡出 + 缩小（visibility 延迟到淡出结束后再隐藏，避免瞬间消失） */
+.dsh-pet.is-hidden {
+  opacity: 0;
+  transform: scale(0.2);
+  visibility: hidden;
+  transition: opacity 0.3s ease, transform 0.35s ease, visibility 0s 0.35s;
+}
+
+/* 宠物本体（PNG 或 SVG 占位） */
+.dsh-pet .pet-figure {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 6px 14px var(--pet-glow));
+}
+.dsh-pet .pet-img {
+  object-fit: contain;
+}
+
+/* 行走层：JS 驱动位移 + 左右交替倾斜 + 每步起伏；也是可点击区域 */
+.dsh-pet .pet-mover {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+  cursor: pointer;
+  transform-origin: 50% 100%; /* 绕脚底摆动，走起来更像踏步而非摇摆 */
+  will-change: transform;
+}
+
+/* 转身层：按移动方向水平翻转（小猫原图歪头朝右） */
+.dsh-pet .pet-flipper {
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+/* 召唤 / 收起 的小图标（右下角，透明白色磨砂质感） */
+.dsh-pet-toggle {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  width: 34px;
+  height: 34px;
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  line-height: 1;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  -webkit-backdrop-filter: blur(6px) saturate(1.2);
+  backdrop-filter: blur(6px) saturate(1.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 12px var(--pet-glow);
+  cursor: pointer;
+  opacity: 0.92;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  animation: pet-fade 0.9s ease backwards;
+}
+.dsh-pet-toggle:hover {
+  opacity: 1;
+  transform: scale(1.08);
+}
+.dsh-pet-toggle.is-hidden {
+  opacity: 0.55;
+}
+
+/* --- SVG 占位的内部上色与动画（PNG 模式下不生效） --- */
+.dsh-pet .pet-body-shape,
+.dsh-pet .pet-head,
+.dsh-pet .pet-ear { fill: var(--pet-fur); }
+.dsh-pet .pet-eye { fill: var(--pet-eye); }
+.dsh-pet .pet-cheek { fill: var(--pet-blush); opacity: 0.45; }
+.dsh-pet .pet-nose { fill: var(--pet-blush); }
+.dsh-pet .pet-body {
+  transform-box: view-box;
+  transform-origin: 64px 118px;
+  animation: pet-breathe 4.6s ease-in-out infinite;
+}
+.dsh-pet .pet-tail {
+  transform-box: view-box;
+  transform-origin: 92px 92px;
+  animation: pet-tail-swish 3.4s ease-in-out infinite;
+}
+.dsh-pet .pet-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pet-blink 4.2s ease-in-out infinite;
+}
+
+/* --- PNG 模式的空闲动画：轻轻呼吸 --- */
+.dsh-pet .pet-img {
+  animation: pet-breathe-soft 4.6s ease-in-out infinite;
+}
+
+/* --- 摸摸：弹一下（squash & stretch） --- */
+.dsh-pet.is-petted .pet-figure {
+  transform-origin: 50% 90%;
+  animation: pet-squish 0.55s ease;
+}
+
+/* --- 爱心 --- */
+.dsh-pet .dsh-heart {
+  position: absolute;
+  bottom: 62%;
+  left: 50%;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--pet-blush);
+  pointer-events: none;
+  transform: translate(calc(-50% + var(--dx, 0px)), 0);
+  animation: pet-heart-float 1.2s ease-out forwards;
+}
+
+/* --- 气泡（喵言喵语） --- */
+.dsh-pet .dsh-bubble {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translate(-50%, 0);
+  background: var(--pet-fur);
+  color: var(--pet-eye);
+  font-family: var(--dsw-font-family, "Noto Serif SC", serif);
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 5px 10px;
+  border-radius: 11px;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px var(--pet-glow);
+  pointer-events: none;
+  opacity: 0;
+  animation: pet-bubble 1.9s ease forwards;
+}
+.dsh-pet .dsh-bubble::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: var(--pet-fur);
+}
+
+/* --- 入场（只做淡入，位移交给 JS 的溜达层） --- */
+@keyframes pet-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* --- SVG 占位动画 --- */
+@keyframes pet-breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50%      { transform: scale(1, 1.04); }
+}
+@keyframes pet-blink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  93%, 95%      { transform: scaleY(0.08); }
+}
+@keyframes pet-tail-swish {
+  0%, 100% { transform: rotate(-10deg); }
+  50%      { transform: rotate(12deg); }
+}
+
+/* --- PNG 空闲动画 --- */
+@keyframes pet-breathe-soft {
+  0%, 100% { transform: scale(1, 1); }
+  50%      { transform: scale(1, 1.035); }
+}
+
+/* --- 摸摸 --- */
+@keyframes pet-squish {
+  0%   { transform: scale(1, 1); }
+  30%  { transform: scale(1.1, 0.88); }
+  60%  { transform: scale(0.94, 1.07); }
+  100% { transform: scale(1, 1); }
+}
+
+/* --- 爱心飘起 --- */
+@keyframes pet-heart-float {
+  0%   { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), 0) scale(0.6); }
+  15%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), -50px) scale(1.15); }
+}
+
+/* --- 气泡 --- */
+@keyframes pet-bubble {
+  0%   { opacity: 0; transform: translate(-50%, 6px) scale(0.9); }
+  12%  { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  80%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -4px); }
+}
+
+/* 尊重系统"减少动态"设置 */
+@media (prefers-reduced-motion: reduce) {
+  .dsh-pet,
+  .dsh-pet * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
