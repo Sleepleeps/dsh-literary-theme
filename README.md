@@ -1,3 +1,4 @@
+（所有文件由dsh生成，本地windows使用，未进行人工复核，未进行跨平台尝试）
 # dsh-literary-theme
 
 文学写作主题（Literary writing theme）for DeepSeek Harness Web GUI.
